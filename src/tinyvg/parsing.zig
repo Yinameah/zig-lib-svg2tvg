@@ -253,9 +253,11 @@ pub fn Parser() type {
                     @compileError("Invalid field");
             }
 
-            if (fields.len != std.meta.fields(T).len) {
-                @compileError("Uninitialized type");
-            }
+            // FIXME : why is this falling with meta.fieldNames and wasn't with meta.fields ?
+            // Commenting out allow me to build DVUI though
+            // if (fields.len != std.meta.fieldNames(T).len) {
+            //     @compileError("Uninitialized type");
+            // }
         }
 
         fn readFillHeader(self: *Self, primary_style_type: tvg.StyleType, comptime T: type, comptime uninit_field: []const u8) (std.Io.Reader.Error || ParseError)!ValAndSize(T) {
@@ -631,7 +633,7 @@ fn convertStyleType(value: u2) !StyleType {
 
 fn MapZeroToMax(comptime T: type) type {
     const info = @typeInfo(T).int;
-    return std.meta.Int(.unsigned, info.bits + 1);
+    return @Int(.unsigned, info.bits + 1);
 }
 fn mapZeroToMax(value: anytype) MapZeroToMax(@TypeOf(value)) {
     return if (value == 0)

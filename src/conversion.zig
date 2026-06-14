@@ -96,12 +96,13 @@ const InheritableProperties = struct {
     }
     pub fn override_from(self: *@This(), t: anytype) void {
         const T = @TypeOf(t);
-        inline for (@typeInfo(InheritableProperties).@"struct".fields) |f| {
-            if (comptime utils.has_field(T, f.name)) {
+        inline for (@typeInfo(InheritableProperties).@"struct".field_names, 0..) |f_name, i| {
+            if (comptime utils.has_field(T, f_name)) {
                 // @compileLog(T, f.name);
-                if (comptime f.type == @TypeOf(@field(t, f.name))) {
-                    if (@field(t, f.name)) |fval| {
-                        @field(self, f.name) = fval;
+                const f_type = @typeInfo(InheritableProperties).@"struct".field_types[i];
+                if (comptime f_type == @TypeOf(@field(t, f_name))) {
+                    if (@field(t, f_name)) |fval| {
+                        @field(self, f_name) = fval;
                     }
                 }
             }

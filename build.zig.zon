@@ -1,16 +1,24 @@
 .{
     .name = .svg2tvg,
     .fingerprint = 0x15ec8a64b919931e,
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.0",
     .version = "0.0.0",
     .dependencies = .{
         .xml = .{
-            .url = "git+https://github.com/ianprime0509/zig-xml#b97f2ab4868ae3cac9902b33a40d3f31d2df739d",
-            .hash = "xml-0.2.0-ZTbP3yI6AgB9Rpd2hQrueO63ib0Bm6mQiL_WB1t7JAmP",
+            // .url = "git+https://github.com/ianprime0509/zig-xml#$COMMIT_HASH",
+
+            // Provisory fork for trivial 0.17.0 changes. See https://github.com/ianprime0509/zig-xml/pull/66
+            // My previous changes have been merge, but I know have a new tiny isue with latest zig master. Depending on this contributor's fix instead of my own.
+            // See https://github.com/ianprime0509/zig-xml/pull/71
+            .url = "git+https://github.com/carlmontanari/zig-xml#13934ee5fa8337523f8caae2f5de0263a67c70c3",
+            .hash = "xml-0.2.0-ZTbP35N4AgCLKY1YU0TFz0pRvLiGWnEWAoO6Ugjk-RRE",
         },
         .z2d = .{
-            .url = "git+https://github.com/vancluever/z2d#2f661fb5120f65e875bf6f37d082674c08858c7b",
-            .hash = "z2d-0.11.1-pre-j5P_HtbzDwADWjqO2TdR36XPyD-GdJRwRywnnhjalqej",
+            // .url = "git+https://github.com/vancluever/z2d#$COMMIT_HASH",
+
+            // Provisory fork for 0.17. See https://github.com/vancluever/z2d/issues/174
+            .url = "git+https://github.com/Yinameah/z2d#3484e237a76ab87c7527a4fc3a6759ad565e5ccf",
+            .hash = "z2d-0.12.0-j5P_Hk46EQDHafHybQ9ZngQhYXtu5FbOogr5-8FVesXu",
             .lazy = true,
         },
         .dvui = .{
